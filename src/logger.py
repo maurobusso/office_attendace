@@ -26,7 +26,6 @@ class Logger:
         }
 
     def log_attendance(self):
-        n = 1
         infos = self.get_log_info()
         os.makedirs(f"{self.base_dir}/{infos['year']}", exist_ok=True)
         open(infos['full_file_path'], "a").close()
@@ -36,7 +35,6 @@ class Logger:
         else:
             with open(infos['full_file_path'], "a") as file:
                 file.write(f"{n} You were in the office on the {infos['day']}/{infos['month_numbers']}\n")
-                n += 1
             print(f"Logged attendance for {infos['day']}/{infos['month_numbers']}'.")
 
     def check_log_date(self):
