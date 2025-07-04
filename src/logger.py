@@ -1,7 +1,7 @@
 import os
-import datetime
 from datetime import datetime
 from .config import BASE_DIR
+
 
 class Logger:
     def __init__(self, base_dir=BASE_DIR):
@@ -9,9 +9,9 @@ class Logger:
 
     def get_log_info(self):
         now = datetime.now()
-        day = now.strftime('%d')
-        month_letters = now.strftime('%b')
-        month_numbers = now.strftime('%m')
+        day = now.strftime("%d")
+        month_letters = now.strftime("%b")
+        month_numbers = now.strftime("%m")
         year = now.year
         file_name = f"{month_numbers}({month_letters})_{year}.txt"
         full_file_path = f"{self.base_dir}/{year}/{file_name}"
@@ -28,21 +28,36 @@ class Logger:
     def log_attendance(self):
         infos = self.get_log_info()
         os.makedirs(f"{self.base_dir}/{infos['year']}", exist_ok=True)
-        open(infos['full_file_path'], "a").close()
+        open(infos["full_file_path"], "a").close()
 
         if self.check_log_date():
-            print(f"Attendace alredy logged for {infos['day']}/{infos['month_numbers']}'. ")
+            print(
+                f"""
+                    Attendace alredy logged for
+                    {infos['day']}/{infos['month_numbers']}'.
+                    """
+            )
         else:
-            with open(infos['full_file_path'], "a") as file:
-                file.write(f"{n} You were in the office on the {infos['day']}/{infos['month_numbers']}\n")
-            print(f"Logged attendance for {infos['day']}/{infos['month_numbers']}'.")
+            with open(infos["full_file_path"], "a") as file:
+                file.write(
+                    f"""
+                            You were in the office on the
+                            {infos['day']}/{infos['month_numbers']}\n
+                            """
+                )
+            print(
+                f"""
+                    Logged attendance for
+                    {infos['day']}/{infos['month_numbers']}'.
+                    """
+            )
 
     def check_log_date(self):
         infos = self.get_log_info()
-        date = infos['now'].date()
-        file_path = infos['full_file_path']
+        date = infos["now"].date()
+        file_path = infos["full_file_path"]
 
-        with open(file_path, 'r') as file:
+        with open(file_path, "r") as file:
             for line in file:
                 if str(date) in line:
                     return True
