@@ -1,0 +1,28 @@
+First thing you need to do after cloning the repo is create a `config.py` folder
+with the WORK_WIFI consant and assign the name of the wifi of your workplace
+
+I set up this to run as cron job
+
+- - - - - /usr/bin/python /Users/mauro.busso/Dev/office_attendace/entry_point.py
+
+Run every weekday at 5pm: 0 11 \* \* 1-5
+
+I actually opted for using launchd
+
+you need to create a file like this ...
+keep it in this repo for version control but then when you want to schedule it you need to copy it to ~/Library/LaunchAgents/
+
+run the `bin/launch` command
+
+for testing simila thing just remeber to unload the job
+
+I made 2 bin file to unload test and prod jobs
+
+activate venv source `venv/bin/activate`
+`deactivate`
+
+to check if venv is active `echo $VIRTUAL_ENV`
+
+no 3rd party library are used at the moment just standard library
+
+i installed pyenv just to run the tests after having the venv active run pytest test to run all the tests

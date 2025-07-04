@@ -1,0 +1,7 @@
+#!/bin/bash
+
+DEST="$HOME/Library/LaunchAgents"
+
+cp /Users/mauro.busso/Dev/office_attendace/schedule/com.mauro.attendance.plist "$DEST"
+
+launchctl unload "$DEST/com.mauro.attendance.plist"
