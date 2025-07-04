@@ -1,5 +1,4 @@
 import subprocess
-import re
 from .config import WORK_WIFI
 from subprocess import CalledProcessError, PIPE
 from .logger import Logger
