@@ -33,9 +33,19 @@ class Logger:
         if self.check_log_date():
             print(f"Attendace alredy logged for {infos['day']}/{infos['month_numbers']}'. ")
         else:
-            with open(infos['full_file_path'], "a") as file:
-                file.write(f"{n} You were in the office on the {infos['day']}/{infos['month_numbers']}\n")
-            print(f"Logged attendance for {infos['day']}/{infos['month_numbers']}'.")
+            with open(infos["full_file_path"], "a") as file:
+                file.write(
+                    f"""
+                    You were in the office on the
+                    {infos['day']}/{infos['month_numbers']}\n
+                    """
+                )
+            print(
+                f"""
+                Logged attendance for
+                {infos['day']}/{infos['month_numbers']}'.
+                """
+            )
 
     def check_log_date(self):
         infos = self.get_log_info()

@@ -1,10 +1,15 @@
+from .config import BASE_DIR
 
 
-get current month file
+class CheckAverage:
+    def __init__(self, minimum_attendance):
+        self.minimum_attendance = minimum_attendance
 
-take the working thay in the current month
+    def get_working_days(self):
+        True
 
-get the 40% needed to meet the attendance
+    def get_days_in_office(self):
+        True
 
-count the line in the file whihc is the total of day been in the office
-
+    def meeting_attendance(self, minimum_attendance):
+        True
