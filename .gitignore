@@ -1,4 +1,9 @@
 .vscode
-venv
+venv/
 attendance_logs
 logs
+__pycache__/
+.pytest_cache/
+*.pyc
+*.pyo
+*.pyd
