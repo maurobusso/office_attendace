@@ -26,3 +26,5 @@ to check if venv is active `echo $VIRTUAL_ENV`
 no 3rd party library are used at the moment just standard library
 
 i installed pyenv just to run the tests after having the venv active run pytest test to run all the tests
+
+to run manually the program run python3 -m src.entry_point

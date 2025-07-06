@@ -1,6 +1,6 @@
 import subprocess
-from .config import WORK_WIFI
 from subprocess import PIPE
+from .config import WORK_WIFI
 from .logger import Logger
 
 
