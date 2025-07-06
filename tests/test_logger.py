@@ -22,7 +22,6 @@ def test_get_log_info_formats_date_correctly():
     assert log_info["file_name"] == "07(Jul)_2025.txt"
     assert log_info["full_file_path"] == EXPECTED_FILE_PATH
 
-
 # def test_log_attendance_when_alredy_logged():
 #     True
 
