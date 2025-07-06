@@ -41,15 +41,15 @@ class Logger:
             with open(infos["full_file_path"], "a") as file:
                 file.write(
                     f"""
-                            You were in the office on the
-                            {infos['day']}/{infos['month_numbers']}\n
-                            """
+                    You were in the office on the
+                    {infos['day']}/{infos['month_numbers']}\n
+                    """
                 )
             print(
                 f"""
-                    Logged attendance for
-                    {infos['day']}/{infos['month_numbers']}'.
-                    """
+                Logged attendance for
+                {infos['day']}/{infos['month_numbers']}'.
+                """
             )
 
     def check_log_date(self):
