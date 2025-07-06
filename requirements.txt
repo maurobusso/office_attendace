@@ -1,1 +1,5 @@
 pyfakefs-5.9.1
+pytest
+flake8
+black
+pytest-cov

@@ -3,8 +3,9 @@ from .config import BASE_DIR
 
 class CheckAverage:
     def __init__(self, minimum_attendance):
-        self.minimum_attendance = minimum_attendance
-
+#         self.minimum_attendance = minimum_attendance
+        True
+  
     def get_working_days(self):
         True
 
