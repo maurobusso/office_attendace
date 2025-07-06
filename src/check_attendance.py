@@ -1,4 +1,4 @@
-from .config import BASE_DIR
+# from .config import BASE_DIR
 
 
 class CheckAverage:
