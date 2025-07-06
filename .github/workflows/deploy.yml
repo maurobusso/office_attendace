@@ -38,6 +38,6 @@ jobs:
         run: flake8 src/
 
       - name: Format check with black
-        id: Format checking
+        id: Format_checking
         continue-on-error: true
         run: black --check src/
