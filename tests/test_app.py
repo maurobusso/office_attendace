@@ -46,8 +46,8 @@ def test_get_conected_wifi_ssid_return_sucessfully(monkeypatch):
 
 def test_check_wifi_matches_WORK_WIFI(monkeypatch):
     with patch("src.app.WORK_WIFI", "My Wifi"), \
-         patch.object(AttendanceChecker, "get_connected_wifi_ssid", return_value="My Wifi"), \
-         patch("src.app.Logger") as MockLogger:
+        patch.object(AttendanceChecker, "get_connected_wifi_ssid", return_value="My Wifi"), \
+        patch("src.app.Logger") as MockLogger:
 
         checker = AttendanceChecker(wifi_name="My Wifi")
         result = checker.check_wifi()
