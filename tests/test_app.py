@@ -3,24 +3,6 @@ import subprocess
 from unittest.mock import patch, MagicMock
 from src.app import AttendanceChecker
 
-# Tests the happy path where a network is found.
-# def test_get_current_wifi_ssid_success(monkeypatch):
-#     fake_output = (
-#         "List of wifi networks available:\n"
-#         "\tMyAwesomeWifi\n"
-#         "\tWifi_number_2\n"
-#         "\tWifi_number_3\n"
-#         "\tWifi_number_4\n"
-#     )
-#     def mock_check_output(*args, **kwargs):
-#         return fake_output
-
-#     monkeypatch.setattr(subprocess, "check_output", mock_check_output)
-
-#     manager = AttendanceChecker()
-#     ssid = manager.get_current_wifi_ssid()
-
-#     assert ssid == "MyAwesomeWifi"
 
 def test_get_wifi_list_successfully(monkeypatch):
     fake_output = (
