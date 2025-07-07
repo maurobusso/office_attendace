@@ -33,5 +33,5 @@ jobs:
       - name: Lint .plist files
         # Use plutil to check the syntax of your plist
         run: |
-          plutil -lint pschedule/com.mauro.attendance.plist
-          plutil -lint pschedule/com.mauro.attendance.test.plist
+          plutil -lint schedule/com.mauro.attendance.plist
+          plutil -lint schedule/com.mauro.attendance.test.plist
