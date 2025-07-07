@@ -10,6 +10,8 @@
         <string>-m</string>
         <string>src.entry_point</string>
     </array>
+    <key>WorkingDirectory</key>
+    <string>/Users/mauro.busso/Dev/office_attendace</string>
     <key>StartCalendarInterval</key>
     <array>
         <dict>
