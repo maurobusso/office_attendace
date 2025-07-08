@@ -24,7 +24,7 @@ class Logger:
             "full_file_path": full_file_path,
         }
 
-    def make_file_name(self):
+    def make_file_name(self, infos):
         return f"{infos["month_letters"]}_{infos["year"]}.txt"
 
     def make_file_path(self):
@@ -38,7 +38,7 @@ class Logger:
         number = infos['day']
         month = infos['month_letters']
 
-        return F"{day}/{number}/{month}\n"
+        return f"{day}/{number}/{month}\n"
 
     def make_alredy_logged_message(self):
         print(f" Attendace alredy logged for {make_string()}'.")
@@ -54,21 +54,8 @@ class Logger:
             make_alredy_logged_message()
         else:
             with open(file_path, "a") as file:
-                file.write(
-<<<<<<< Updated upstream
-                    f"""You were in the office on the
-                    {infos['day']}/{infos['month_numbers']}\n"""
-                )
-            print(
-                f"""Logged attendance for
-                {infos['day']}/{infos['month_numbers']}'."""
-=======
-                    f"You were in the office on {make_string()}\n"
-                )
-            print(
-                f"Logged attendance for {make_string()}."
->>>>>>> Stashed changes
-            )
+                file.write(f"You were in the office on {make_string()}\n")
+            print(f"Logged attendance for {make_string()}.")
 
     def check_log_date(self):
         infos = self.get_log_info()
