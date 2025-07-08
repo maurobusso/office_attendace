@@ -1,0 +1,37 @@
+# .github/workflows/plist-validator.yml
+
+name: validate .plist files linting
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "schedule/com.mauro.attendance.plist"
+      - "schedule/com.mauro.attendance.test.plist"
+      - ".github/workflows/plist-validator.yml" # Rerun if the workflow file itself changes
+
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "schedule/com.mauro.attendance.plist"
+      - "schedule/com.mauro.attendance.test.plist"
+      - ".github/workflows/plist-validator.yml"
+
+  workflow_dispatch:
+
+jobs:
+  lint_plist:
+    # Plutil is a macOS utility, so we must use a macOS runner
+    runs-on: macos-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Lint .plist files
+        # Use plutil to check the syntax of your plist
+        run: |
+          plutil -lint schedule/com.mauro.attendance.plist
+          plutil -lint schedule/com.mauro.attendance.test.plist
