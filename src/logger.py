@@ -13,10 +13,10 @@ class Logger:
 
         return f"{month}_{year}.txt"
 
-    def make_file_path(self, date, file_name):
+    def make_file_dir(self, date):
         year = date.year
 
-        return f"{self.base_dir}/{year}/{file_name}"
+        return f"{self.base_dir}/{year}"
 
     def make_format_date(self, date):
         day = date.strftime("%a")
@@ -32,13 +32,14 @@ class Logger:
         current_date = datetime.now()
 
         file_name = self.make_file_name(current_date)
-        file_path = self.make_file_path(current_date, file_name)
+        file_dir = self.make_file_dir(current_date)
+        file_path = f"{file_dir}/{file_name}"
         date_formated = self.make_format_date(current_date)
         message = self.make_alredy_logged_message(date_formated)
 
-        os.makedirs(file_path, exist_ok=True)
+        os.makedirs(file_dir, exist_ok=True)
 
-        # with open(file_path, "a").close()
+        open(file_path, "a").close()
 
         if self.check_log_date(date_formated, file_path):
             return message
@@ -58,27 +59,27 @@ class Logger:
     #     current_date = datetime.now()
 
     #     file_name = self.make_file_name(current_date)
-    #     file_path = self.make_file_path(current_date, file_name)
+    #     file_dir = self.make_file_dir(current_date, file_name)
     #     date_formated = self.make_format_date(current_date)
     #     message = self.make_alredy_logged_message(date_formated)
 
     #     # print(
     #     #     f"""
     #     #         file name': {file_name},
-    #     #         'file path': {file_path},
+    #     #         'file path': {file_dir},
     #     #         'date format': {date_formated},
     #     #         'message': {message}
     #     #     """
     #     #     )
 
     #     # Pass this datetime object to the helper methods
-    #     log_file_path = self._get_log_file_path(current_date)
+    #     log_file_dir = self._get_log_file_dir(current_date)
     #     formatted_date_for_log = self._format_date_for_logging(current_date)
 
     #     # Ensure the directory exists
-    #     log_directory = os.path.dirname(log_file_path)
+    #     log_directory = os.path.dirname(log_file_dir)
 
-    #     with open(file_path, "r") as file:
+    #     with open(file_dir, "r") as file:
     #         for line in file:
     #             if str(date) in line:
     #                 return True
