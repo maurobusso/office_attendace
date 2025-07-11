@@ -7,51 +7,51 @@ class Logger:
     def __init__(self, base_dir=BASE_DIR):
         self.base_dir = base_dir
 
-    def get_log_info(self):
-        now = datetime.now()
-        day = now.strftime("%d")
-        month_letters = now.strftime("%b")
-        month_numbers = now.strftime("%m")
-        year = now.year
-        file_name = f"{month_numbers}({month_letters})_{year}.txt"
-        full_file_path = f"{self.base_dir}/{year}/{file_name}"
-        return {
-            "now": now,
-            "day": day,
-            "month_letters": month_letters,
-            "month_numbers": month_numbers,
-            "year": year,
-            "file_name": file_name,
-            "full_file_path": full_file_path,
-        }
+    def make_file_name(self, date):
+        month = date.strftime("%b")
+        year = date.year
+
+        return f"{month}_{year}.txt"
+
+    def make_file_dir(self, date):
+        year = date.year
+
+        return f"{self.base_dir}/{year}"
+
+    def make_format_date(self, date):
+        day = date.strftime("%a")
+        number = date.strftime("%d")
+        month = date.strftime("%b")
+
+        return f"{day}-{number}-{month}"
+
+    def make_already_logged_message(self, date):
+        return(f"Attendace alredy logged for {date}\n")
 
     def log_attendance(self):
-        infos = self.get_log_info()
-        os.makedirs(f"{self.base_dir}/{infos['year']}", exist_ok=True)
-        open(infos["full_file_path"], "a").close()
+        current_date = datetime.now()
 
-        if self.check_log_date():
-            print(
-                f"""
-                    Attendace alredy logged for
-                    {infos['day']}/{infos['month_numbers']}'.
-                    """
-            )
+        file_name = self.make_file_name(current_date)
+        file_dir = self.make_file_dir(current_date)
+        file_path = f"{file_dir}/{file_name}"
+        date_formated = self.make_format_date(current_date)
+        message = self.make_already_logged_message(date_formated)
+
+        os.makedirs(file_dir, exist_ok=True)
+
+        open(file_path, "a").close()
+
+        if self.check_log_date(date_formated, file_path):
+            return message
         else:
-            with open(infos["full_file_path"], "a") as file:
-                file.write(
-                    f"""You were in the office on the {infos['day']}/{infos['month_numbers']}\n"""
-                )
-            print(
-                f"""Logged attendance for {infos['day']}/{infos['month_numbers']}'."""
-            )
+            # private method to handle file writing here
+            with open(file_path, "a") as file:
+                file.write(f"You were in the office on {date_formated}\n")
+            print(f"Logged attendance for {date_formated}\n")
+            return True
 
-    def check_log_date(self):
-        infos = self.get_log_info()
-        date = infos["now"].date()
-        file_path = infos["full_file_path"]
-
-        with open(file_path, "r") as file:
+    def check_log_date(self, date, path):
+        with open(path, "r") as file:
             for line in file:
                 if str(date) in line:
                     return True
