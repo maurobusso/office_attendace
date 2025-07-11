@@ -54,37 +54,3 @@ class Logger:
                 if str(date) in line:
                     return True
         return False
-
-    # def check_log_date(self):
-    #     current_date = datetime.now()
-
-    #     file_name = self.make_file_name(current_date)
-    #     file_dir = self.make_file_dir(current_date, file_name)
-    #     date_formated = self.make_format_date(current_date)
-    #     message = self.make_alredy_logged_message(date_formated)
-
-    #     # print(
-    #     #     f"""
-    #     #         file name': {file_name},
-    #     #         'file path': {file_dir},
-    #     #         'date format': {date_formated},
-    #     #         'message': {message}
-    #     #     """
-    #     #     )
-
-    #     # Pass this datetime object to the helper methods
-    #     log_file_dir = self._get_log_file_dir(current_date)
-    #     formatted_date_for_log = self._format_date_for_logging(current_date)
-
-    #     # Ensure the directory exists
-    #     log_directory = os.path.dirname(log_file_dir)
-
-    #     with open(file_dir, "r") as file:
-    #         for line in file:
-    #             if str(date) in line:
-    #                 return True
-    #     return False
-
-
-logger = Logger()
-logger.log_attendance()
