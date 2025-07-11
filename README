@@ -10,7 +10,7 @@ Run every weekday at 5pm: 0 11 \* \* 1-5
 I actually opted for using launchd
 
 you need to create a file like this ...
-keep it in this repo for version control but then when you want to schedule it you need to copy it to ~/Library/LaunchAgents/
+keep it in this repo for version control but then when you want to schedule it you need to copy it to `~/Library/LaunchAgents/`
 
 run the `bin/launch` command
 

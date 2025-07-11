@@ -29,6 +29,7 @@ class AttendanceChecker:
 
     def check_wifi(self):
         # current_wifi = self.get_current_wifi_ssid()
+        date_time = datetime.now()
         current_wifi = self.get_connected_wifi_ssid()
 
         if current_wifi.strip() == self.wifi_name.strip():
@@ -37,4 +38,4 @@ class AttendanceChecker:
 
             return "Attendance logged successfully."
         else:
-            return "Looks like your are not in the office today"
+            return f"Looks like your are not in the office today {date_time}"
