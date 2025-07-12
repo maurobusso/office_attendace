@@ -1,22 +1,22 @@
-First thing you need to do after cloning the repo is create a `config.py` folder
-with the WORK_WIFI consant and assign the name of the wifi of your workplace
+# What is this project
 
-I set up this to run as cron job
 
-- - - - - /usr/bin/python /Users/mauro.busso/Dev/office_attendace/entry_point.py
+# Set up
 
-Run every weekday at 5pm: 0 11 \* \* 1-5
+First thing you need to do is to create a `config.py` file in the src folder
+I set 2 constant:
+    WORK_WIFI -> The name of the wifi of your workplace
+    BASE_DIR -> The directory where the logged attendance dates will be recorded
 
-I actually opted for using launchd
+To run this program automatically I used LaunchD [https://developer.apple.com/library/archive/documentation/MacOSX/Conceptual/BPSystemStartup/Chapters/CreatingLaunchdJobs.html]
+Unfortunatelly this means it would not work on a windows machine.
 
-you need to create a file like this ...
-keep it in this repo for version control but then when you want to schedule it you need to copy it to `~/Library/LaunchAgents/`
+To change the schedule go on `/schedule` there are one file for "production" and one for testing.
 
-run the `bin/launch` command
+They are in this repo just for version control, when you want to schedule it you need to copy it to `~/Library/LaunchAgents/`. I created a script for that so you can simply run `bin/launch`.
 
-for testing simila thing just remeber to unload the job
-
-I made 2 bin file to unload test and prod jobs
+The `com.mauro.attendance.plist` will run Run every weekday Mon to Fri at 11am.
+The `com.mauro.attendance.test.plist` will run Run every minute so make sure to stop it when you finish testing with `bin/unload_testing`.
 
 activate venv source `venv/bin/activate`
 `deactivate`
