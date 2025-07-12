@@ -18,16 +18,19 @@ They are in this repo just for version control, when you want to schedule it you
 The `com.mauro.attendance.plist` will run Run every weekday Mon to Fri at 11am.
 The `com.mauro.attendance.test.plist` will run Run every minute so make sure to stop it when you finish testing with `bin/unload_testing`.
 
-activate venv source `venv/bin/activate`
+To check the list of processes run `launchctl list`
+-       1       com.mauro.attendance.test
+-       0       com.mauro.attendance
+
+A positive number (like 1 for com.mauro.attendance.test): This is the Process ID (PID) of the running process. It means the service is currently loaded and actively running.
+0 (like for com.mauro.attendance): This is a status code, not a PID. It usually means the service is loaded but not currently running. It might be stopped, or it's a "LaunchAgent" that runs on demand (e.g., when an event occurs, or at a specific time) but isn't active right now.
+
+To run the test remeber to
+
+activate venv with `source venv/bin/activate`
+then
 `deactivate`
 
 to check if venv is active `echo $VIRTUAL_ENV`
 
-no 3rd party library are used at the moment just standard library
-
-i installed pyenv just to run the tests after having the venv active run pytest test to run all the tests
-
 to run manually the program run python3 -m src.entry_point
-
-to double check that the process is loaded or unloaded run
-launchctl list |grep com.mauro.attendance.test if nothing happen that means is unloaded
