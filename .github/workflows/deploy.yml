@@ -29,15 +29,12 @@ jobs:
       # This step runs your test suite using pytest to make sure your code works as expected.
       - name: Run tests
         id: tests
-        continue-on-error: true
         run: pytest
 
       - name: Lint with flake8
         id: flake8
-        continue-on-error: true
         run: flake8 src/
 
       - name: Format check with black
         id: Format_checking
-        continue-on-error: true
         run: black --check src/

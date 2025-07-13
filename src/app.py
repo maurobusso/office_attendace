@@ -1,6 +1,5 @@
 import subprocess
 from subprocess import PIPE
-from datetime import datetime
 from .config import WORK_WIFI
 from .logger import Logger
 
@@ -40,4 +39,4 @@ class AttendanceChecker:
             return "Attendance logged successfully."
         else:
             # add date at the end of this string
-            return f"Looks like your are not in the office today"
+            return f"Looks like your are not in the office today {}"
