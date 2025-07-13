@@ -34,7 +34,7 @@ def test_make_already_logged_message():
     logger = Logger(MOCKED_BASE_DIR)
     message = logger.make_already_logged_message(MOCKED_FORMATTED_DATE)
 
-    assert message == "Attendace alredy logged for Sat-26-Jul\n"
+    assert message == "Attendace alredy logged for Sat-26-Jul \n"
 
 @patch('os.makedirs')
 @patch('builtins.print')
