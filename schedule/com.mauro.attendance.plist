@@ -14,7 +14,6 @@
     <string>/Users/mauro.busso/Dev/office_attendace</string>
     <key>StartCalendarInterval</key>
     <array>
-    'ugv'
         <dict>
             <key>Hour</key>
             <integer>11</integer>
