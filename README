@@ -24,7 +24,7 @@ this command will manually start it `launchctl start com.mauro.attendance`
 for testing simila thing just remeber to unload the job
 
 
-To check the list of processes run `launchctl list`
+To check the list of processes run `launchctl list | grep com.mauro.attendanc`
 -       1       com.mauro.attendance.test
 -       0       com.mauro.attendance
 
