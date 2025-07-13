@@ -9,7 +9,7 @@ MOCKED_FILE_NAME = "Jul_2025.txt"
 MOCKED_BASE_DIR = "/User/office_attendance"
 MOCKED_FILE_DIR = "/User/office_attendance/2025"
 MOCKED_FILE_PATH = f"{MOCKED_FILE_DIR}/{MOCKED_FILE_NAME}"
-MOCKED_ALREADY_LOGGED_MESSAGE = "Attendance already logged for Sat-26-Jul\n"
+MOCKED_ALREADY_LOGGED_MESSAGE = "Attendance already logged for Sat-26-Jul \n"
 
 
 def test_make_file_name():
