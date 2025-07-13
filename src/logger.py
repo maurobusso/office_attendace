@@ -26,7 +26,7 @@ class Logger:
         return f"{day}-{number}-{month}"
 
     def make_already_logged_message(self, date):
-        return(f"Attendace alredy logged for {date}\n")
+        return f"Attendace alredy logged for {date} \n"
 
     def log_attendance(self):
         current_date = datetime.now()

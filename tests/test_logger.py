@@ -9,7 +9,7 @@ MOCKED_FILE_NAME = "Jul_2025.txt"
 MOCKED_BASE_DIR = "/User/office_attendance"
 MOCKED_FILE_DIR = "/User/office_attendance/2025"
 MOCKED_FILE_PATH = f"{MOCKED_FILE_DIR}/{MOCKED_FILE_NAME}"
-MOCKED_ALREADY_LOGGED_MESSAGE = "Attendance already logged for Sat-26-Jul\n"
+MOCKED_ALREADY_LOGGED_MESSAGE = "Attendance already logged for Sat-26-Jul \n"
 
 
 def test_make_file_name():
@@ -34,7 +34,7 @@ def test_make_already_logged_message():
     logger = Logger(MOCKED_BASE_DIR)
     message = logger.make_already_logged_message(MOCKED_FORMATTED_DATE)
 
-    assert message == "Attendace alredy logged for Sat-26-Jul\n"
+    assert message == "Attendace alredy logged for Sat-26-Jul \n"
 
 @patch('os.makedirs')
 @patch('builtins.print')
