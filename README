@@ -14,6 +14,8 @@ keep it in this repo for version control but then when you want to schedule it y
 
 run the `bin/launch` command
 
+this command will manually start it `launchctl start com.mauro.attendance`
+
 for testing simila thing just remeber to unload the job
 
 I made 2 bin file to unload test and prod jobs
