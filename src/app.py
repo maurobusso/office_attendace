@@ -39,4 +39,4 @@ class AttendanceChecker:
             return "Attendance logged successfully."
         else:
             # add date at the end of this string
-            return f"Looks like your are not in the office today {}"
+            return "Looks like your are not in the office today"
