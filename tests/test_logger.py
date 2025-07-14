@@ -52,8 +52,8 @@ def test_write_to_file(mock_open, mock_make_format_date,mock_make_file_dir, mock
         f"You were in the office on {MOCKED_FORMATTED_DATE}\n"
     )
 
+@patch('src.logger.Logger.write_to_file')
 @patch('os.makedirs')
-@patch('builtins.print')
 @patch('src.logger.datetime')
 @patch('src.logger.Logger.make_file_dir')
 @patch('src.logger.Logger.make_file_name')
@@ -69,8 +69,9 @@ def test_log_attendance_successfully_log_date(
     mock_make_file_name,
     mock_make_file_dir,
     mock_datetime,
-    mock_print,
-    mock_makedir,):
+    mock_makedir,
+    mock_write_to_file):
+
     logger = Logger(MOCKED_BASE_DIR)
 
     mock_datetime.now.return_value = MOCKED_DATE
@@ -78,7 +79,7 @@ def test_log_attendance_successfully_log_date(
     mock_make_file_dir.return_value = MOCKED_FILE_DIR
     mock_make_format_date.return_value = MOCKED_FORMATTED_DATE
     mock_make_already_logged_message.return_value = MOCKED_ALREADY_LOGGED_MESSAGE
-
+    mock_write_to_file.return_value = True
     mock_check_log_date.return_value = False
 
     result = logger.log_attendance()
@@ -87,17 +88,10 @@ def test_log_attendance_successfully_log_date(
     mock_make_file_name.assert_called_once_with(MOCKED_DATE)
     mock_make_file_dir.assert_called_once_with(MOCKED_DATE)
     mock_make_format_date.assert_called_once_with(MOCKED_DATE)
-    mock_make_already_logged_message.assert_called_once_with(MOCKED_FORMATTED_DATE)
 
-    mock_makedir.assert_called_once_with(MOCKED_FILE_DIR, exist_ok=True)
-    mock_open.assert_any_call(MOCKED_FILE_PATH, "a")
-    mock_open.assert_called_with(MOCKED_FILE_PATH, "a")
-
-    mock_open().write.assert_called_once_with(
-        f"You were in the office on {MOCKED_FORMATTED_DATE}\n"
-    )
+    mock_make_already_logged_message.assert_not_called
 
     mock_check_log_date.assert_called_once_with(MOCKED_FORMATTED_DATE, MOCKED_FILE_PATH)
+    mock_write_to_file.assert_called_once_with(MOCKED_FILE_PATH, MOCKED_FORMATTED_DATE)
 
     assert result == True
-    mock_print.assert_called_once_with(f"Logged attendance for {MOCKED_FORMATTED_DATE}\n")

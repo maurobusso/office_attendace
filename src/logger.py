@@ -41,13 +41,13 @@ class Logger:
         file_dir = self.make_file_dir(current_date)
         file_path = f"{file_dir}/{file_name}"
         date_formated = self.make_format_date(current_date)
-        message = self.make_already_logged_message(date_formated)
 
         os.makedirs(file_dir, exist_ok=True)
 
         open(file_path, "a").close()
 
         if self.check_log_date(date_formated, file_path):
+            message = self.make_already_logged_message(date_formated)
             return message
         else:
             self.write_to_file(file_path, date_formated)
