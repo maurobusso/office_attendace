@@ -30,7 +30,7 @@ class Logger:
 
     def write_to_file(self, file_path, date_formated):
         with open(file_path, "a") as file:
-                file.write(f"You were in the office on {date_formated}\n")
+            file.write(f"You were in the office on {date_formated}\n")
             print(f"Logged attendance for {date_formated}\n")
             return True
 
@@ -51,6 +51,7 @@ class Logger:
             return message
         else:
             self.write_to_file(file_path, date_formated)
+            return True
 
     def check_log_date(self, date, path):
         with open(path, "r") as file:

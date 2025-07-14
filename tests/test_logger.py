@@ -36,6 +36,22 @@ def test_make_already_logged_message():
 
     assert message == "Attendace alredy logged for Sat-26-Jul \n"
 
+@patch('builtins.print')
+@patch('src.logger.Logger.make_file_dir')
+@patch('src.logger.Logger.make_format_date')
+@patch('builtins.open', new_callable=mock_open)
+def test_write_to_file(mock_open, mock_make_format_date,mock_make_file_dir, mock_print):
+    logger = Logger(MOCKED_BASE_DIR)
+
+    mock_make_file_dir.return_value = MOCKED_FILE_DIR
+    mock_make_format_date.return_value = MOCKED_FORMATTED_DATE
+
+    result = logger.write_to_file(MOCKED_FILE_DIR, MOCKED_FORMATTED_DATE)
+
+    mock_open().write.assert_called_once_with(
+        f"You were in the office on {MOCKED_FORMATTED_DATE}\n"
+    )
+
 @patch('os.makedirs')
 @patch('builtins.print')
 @patch('src.logger.datetime')
