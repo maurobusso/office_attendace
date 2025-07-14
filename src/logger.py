@@ -28,6 +28,12 @@ class Logger:
     def make_already_logged_message(self, date):
         return f"Attendace alredy logged for {date} \n"
 
+    def write_to_file(self, file_path, date_formated):
+        with open(file_path, "a") as file:
+            file.write(f"You were in the office on {date_formated}\n")
+            print(f"Logged attendance for {date_formated}\n")
+            return True
+
     def log_attendance(self):
         current_date = datetime.now()
 
@@ -35,19 +41,16 @@ class Logger:
         file_dir = self.make_file_dir(current_date)
         file_path = f"{file_dir}/{file_name}"
         date_formated = self.make_format_date(current_date)
-        message = self.make_already_logged_message(date_formated)
 
         os.makedirs(file_dir, exist_ok=True)
 
         open(file_path, "a").close()
 
         if self.check_log_date(date_formated, file_path):
+            message = self.make_already_logged_message(date_formated)
             return message
         else:
-            # private method to handle file writing here
-            with open(file_path, "a") as file:
-                file.write(f"You were in the office on {date_formated}\n")
-            print(f"Logged attendance for {date_formated}\n")
+            self.write_to_file(file_path, date_formated)
             return True
 
     def check_log_date(self, date, path):
