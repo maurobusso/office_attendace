@@ -8,7 +8,6 @@ on:
       - main
     paths:
       - "schedule/com.mauro.attendance.plist"
-      - "schedule/com.mauro.attendance.test.plist"
       - ".github/workflows/plist-validator.yml" # Rerun if the workflow file itself changes
 
   pull_request:
@@ -16,7 +15,6 @@ on:
       - main
     paths:
       - "schedule/com.mauro.attendance.plist"
-      - "schedule/com.mauro.attendance.test.plist"
       - ".github/workflows/plist-validator.yml"
 
   workflow_dispatch:
@@ -34,4 +32,3 @@ jobs:
         # Use plutil to check the syntax of your plist
         run: |
           plutil -lint schedule/com.mauro.attendance.plist
-          plutil -lint schedule/com.mauro.attendance.test.plist
