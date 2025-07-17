@@ -1,26 +1,26 @@
 from datetime import datetime
 
 """Returns the current local datetime."""
-def now():
+def get_date():
     return datetime.now()
 
 """Returns the current day (Mon). """
-def day_letter():
+def get_day_letter():
     date = datetime.now()
     return date.strftime("%a")
 
 """Returns the current day (12). """
-def day_number():
+def get_day_number():
     date = datetime.now()
     return date.strftime("%d")
 
 """Returns the current month. """
-def month():
+def get_month():
     date = datetime.now()
     return date.strftime("%b")
 
 """Returns the current year. """
-def year():
+def get_year():
     date = datetime.now()
     return date.year
 

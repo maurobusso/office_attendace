@@ -54,8 +54,11 @@ class Logger:
             return True
 
     def check_log_date(self, date, path):
-        with open(path, "r") as file:
-            for line in file:
-                if str(date) in line:
-                    return True
-        return False
+        try:
+            with open(path, "r") as file:
+                for line in file:
+                    if str(date) in line:
+                        return True
+            return False
+        except FileNotFoundError
+            return False
