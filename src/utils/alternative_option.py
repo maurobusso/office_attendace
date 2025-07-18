@@ -1,5 +1,5 @@
 from abc import ABC, abstractmethod
-from typing import Any, Dict, Optional
+from typing import Any, Dict
 from enum import Enum
 import logging
 
@@ -8,6 +8,7 @@ logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 
 #  NOT IN USE JUST A CONCEPT
+
 
 class EventType(Enum):
     """Enumeration of supported event types"""
@@ -42,7 +43,7 @@ class UserRegistrationTransformer(BaseTransformer):
         """Transform user registration data"""
         return {
             "user_id": data.get("id"),
-            "full_name": f"{data.get('first_name', '')} {data.get('last_name', '')}".strip(),
+            "full_name": f"{data.get('first_name', '')} {data.get('last_name', '')}",
             "email": data.get("email", "").lower(),
             "registration_date": data.get("created_at"),
             "is_verified": data.get("email_verified", False),
@@ -138,7 +139,7 @@ class DataTransformationProcessor:
         self.transformers.append(transformer)
         logger.info(f"Registered custom transformer: {transformer.__class__.__name__}")
 
-    def find_transformer(self, event_type: str, data: Dict[str, Any]) -> Optional[BaseTransformer]:
+    def find_transformer(self, event_type: str, data: Dict[str, Any]):
         """Find the appropriate transformer for the given event type and data"""
         for transformer in self.transformers:
             if transformer.supports(event_type, data):
@@ -167,10 +168,10 @@ class DataTransformationProcessor:
 
         try:
             transformed_data = transformer.transform(data)
-            logger.info(f"Successfully transformed data using {transformer.__class__.__name__}")
+            logger.info("Successfully transformed data using")
             return transformed_data
         except Exception as e:
-            logger.error(f"Error transforming data with {transformer.__class__.__name__}: {str(e)}")
+            logger.error(f"Error transforming data with {e}")
             raise
 
 
@@ -216,7 +217,7 @@ if __name__ == "__main__":
 
     # Transform the data
     try:
-        transformed = service.process_event(EventType.USER_REGISTRATION.value, user_data)
+        transformed = service.process_event(EventType.USER_REGISTRATION.value)
         print("Transformed user data:", transformed)
     except ValueError as e:
         print(f"Error: {e}")
@@ -233,7 +234,7 @@ if __name__ == "__main__":
     }
 
     try:
-        transformed = service.process_event(EventType.PAYMENT_PROCESSED.value, payment_data)
+        transformed = service.process_event(EventType.PAYMENT_PROCESSED.value)
         print("Transformed payment data:", transformed)
     except ValueError as e:
         print(f"Error: {e}")

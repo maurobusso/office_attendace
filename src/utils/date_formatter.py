@@ -1,4 +1,3 @@
-from datetime import datetime, date
 from src.config import BASE_DIR
 
 
@@ -6,17 +5,21 @@ from src.config import BASE_DIR
 def get_day_letter(date):
     return date.strftime("%a")
 
+
 """Returns the current day (12). """
 def get_day_number(date):
     return date.strftime("%d")
+
 
 """Returns the current month. """
 def get_month(date):
     return date.strftime("%b")
 
+
 """Returns the current year. """
 def get_year(date):
     return date.year
+
 
 """Formats date as 'Day-Num-Mon' """
 def format_date(date) -> str:
@@ -24,6 +27,7 @@ def format_date(date) -> str:
     day_num = get_day_number(date)
     month = get_month(date)
     return f"{day_letters}-{day_num}-{month}"
+
 
 """Formats filename 'Jul_2025.txt' ."""
 def get_filename(date) -> str:

@@ -1,11 +1,12 @@
-import numpy as np
 import calendar
 from datetime import datetime
-from .config import MINIMUM_ATTENDANCE
+# from .config import MINIMUM_ATTENDANCE
+
 
 class CheckAverage:
-    def __init__(self, MINIMUM_ATTENDANCE):
-        self.minimum_attendance = MINIMUM_ATTENDANCE
+    def __init__(self):
+        # self.minimum_attendance = MINIMUM_ATTENDANCE
+        pass
 
     def get_working_days(self):
         # does not keep in account bank holidays
@@ -34,7 +35,6 @@ class CheckAverage:
                 days_in += 1
         return days_in
 
-
     def meeting_attendance(self):
         days_in = self.get_days_in()
         working_days = self.get_working_days()
@@ -42,5 +42,6 @@ class CheckAverage:
 
         return average
 
-check = CheckAverage(40)
-print(check.meeting_attendance())
+
+# check = CheckAverage(40)
+# print(check.meeting_attendance())
