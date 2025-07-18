@@ -12,6 +12,7 @@ logger = logging.getLogger(__name__)
 
 class EventType(Enum):
     """Enumeration of supported event types"""
+
     USER_REGISTRATION = "user_registration"
     PAYMENT_PROCESSED = "payment_processed"
     ORDER_CREATED = "order_created"
@@ -47,7 +48,7 @@ class UserRegistrationTransformer(BaseTransformer):
             "email": data.get("email", "").lower(),
             "registration_date": data.get("created_at"),
             "is_verified": data.get("email_verified", False),
-            "source": data.get("registration_source", "web")
+            "source": data.get("registration_source", "web"),
         }
 
 
@@ -66,7 +67,7 @@ class PaymentTransformer(BaseTransformer):
             "payment_method": data.get("method", "unknown"),
             "status": data.get("status", "pending").lower(),
             "customer_id": data.get("customer_id"),
-            "processed_at": data.get("timestamp")
+            "processed_at": data.get("timestamp"),
         }
 
 
@@ -91,9 +92,9 @@ class OrderTransformer(BaseTransformer):
             "shipping_address": {
                 "street": data.get("shipping", {}).get("address"),
                 "city": data.get("shipping", {}).get("city"),
-                "country": data.get("shipping", {}).get("country")
+                "country": data.get("shipping", {}).get("country"),
             },
-            "created_at": data.get("created_at")
+            "created_at": data.get("created_at"),
         }
 
 
@@ -113,7 +114,7 @@ class ProductTransformer(BaseTransformer):
             "in_stock": data.get("inventory_count", 0) > 0,
             "inventory_level": data.get("inventory_count", 0),
             "last_updated": data.get("updated_at"),
-            "tags": data.get("tags", [])
+            "tags": data.get("tags", []),
         }
 
 
@@ -126,12 +127,14 @@ class DataTransformationProcessor:
 
     def _register_default_transformers(self):
         """Register all default transformers"""
-        self.transformers.extend([
-            UserRegistrationTransformer(),
-            PaymentTransformer(),
-            OrderTransformer(),
-            ProductTransformer()
-        ])
+        self.transformers.extend(
+            [
+                UserRegistrationTransformer(),
+                PaymentTransformer(),
+                OrderTransformer(),
+                ProductTransformer(),
+            ]
+        )
         logger.info(f"Registered {len(self.transformers)} transformers")
 
     def register_transformer(self, transformer: BaseTransformer):
@@ -212,7 +215,7 @@ if __name__ == "__main__":
         "email": "JOHN.DOE@EXAMPLE.COM",
         "created_at": "2025-07-18T10:30:00Z",
         "email_verified": True,
-        "registration_source": "mobile_app"
+        "registration_source": "mobile_app",
     }
 
     # Transform the data
@@ -230,7 +233,7 @@ if __name__ == "__main__":
         "method": "credit_card",
         "status": "COMPLETED",
         "customer_id": "cust_789",
-        "timestamp": "2025-07-18T10:35:00Z"
+        "timestamp": "2025-07-18T10:35:00Z",
     }
 
     try:

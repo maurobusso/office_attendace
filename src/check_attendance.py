@@ -1,5 +1,6 @@
 import calendar
 from datetime import datetime
+
 # from .config import MINIMUM_ATTENDANCE
 
 
@@ -26,7 +27,7 @@ class CheckAverage:
     def get_days_in(self):
         # get relevant path
         days_in = 0
-        file_path = '/Users/mauro.busso/office_attendace/2025/Jul_2025.txt'
+        file_path = "/Users/mauro.busso/office_attendace/2025/Jul_2025.txt"
         # needs to change every month
         # from "/Users/mauro.busso/office_attendace/2025/Jul_2025.txt"
         # to ex "/Users/mauro.busso/office_attendace/2026/sept_2025.txt"
