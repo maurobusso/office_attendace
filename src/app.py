@@ -3,8 +3,7 @@ from datetime import datetime
 from subprocess import PIPE
 from .config import WORK_WIFI
 from .logger import Logger
-from .time_provider import *
-
+from utils.time_provider import *
 
 class AttendanceChecker:
     def __init__(self, wifi_interface="en0", wifi_name=WORK_WIFI):
@@ -34,7 +33,7 @@ class AttendanceChecker:
         current_wifi = self.get_connected_wifi_ssid()
 
         if current_wifi.strip() == self.wifi_name.strip():
-            logger = Logger()
+            logger = Logger(self.date)
             logger.log_attendance()
             return "Attendance logged successfully."
         else:
