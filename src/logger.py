@@ -1,7 +1,7 @@
 import os
 from datetime import datetime
-from utils.time_provider import *
-from utils.date_formatter import *
+from .utils.time_provider import *
+from .utils.date_formatter import *
 
 
 class Logger:
@@ -24,8 +24,11 @@ class Logger:
         self._write_to_file()
 
     def _is_already_logged(self):
-        with open(self.file_path, "r") as file:
-            for line in file:
-                if str(self.date_formatted) in line:
-                    return True
-        return False
+        try:
+            with open(self.file_path, "r") as file:
+                for line in file:
+                    if str(self.date_formatted) in line:
+                        return True
+            return False
+        except FileNotFoundError:
+            return False
