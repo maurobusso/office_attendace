@@ -1,13 +1,13 @@
 import calendar
 from datetime import datetime
-
-# from .config import MINIMUM_ATTENDANCE
+from .utils.date_formatter import get_file_path
+from .config import MINIMUM_ATTENDANCE
 
 
 class CheckAverage:
-    def __init__(self):
-        # self.minimum_attendance = MINIMUM_ATTENDANCE
-        pass
+    def __init__(self, minimum=MINIMUM_ATTENDANCE):
+        self.minimum = minimum
+        self.file_path = get_file_path()
 
     def get_working_days(self):
         # does not keep in account bank holidays
@@ -25,13 +25,9 @@ class CheckAverage:
         return weekday_count
 
     def get_days_in(self):
-        # get relevant path
         days_in = 0
-        file_path = "/Users/mauro.busso/office_attendace/2025/Jul_2025.txt"
-        # needs to change every month
-        # from "/Users/mauro.busso/office_attendace/2025/Jul_2025.txt"
-        # to ex "/Users/mauro.busso/office_attendace/2026/sept_2025.txt"
-        with open(file_path, "r") as file:
+
+        with open(self.file_path, "r") as file:
             for line in file:
                 days_in += 1
         return days_in
@@ -44,5 +40,5 @@ class CheckAverage:
         return average
 
 
-# check = CheckAverage(40)
-# print(check.meeting_attendance())
+check = CheckAverage()
+print(check.meeting_attendance())
