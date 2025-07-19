@@ -1,97 +1,43 @@
-import pytest
-from unittest.mock import patch, mock_open, MagicMock
+from unittest.mock import patch, mock_open
 from datetime import datetime
 from src.logger import Logger
 
-MOCKED_DATE = datetime(2025, 7, 26)
-MOCKED_FORMATTED_DATE = "Sat-26-Jul"
-MOCKED_FILE_NAME = "Jul_2025.txt"
-MOCKED_BASE_DIR = "/User/office_attendance"
-MOCKED_FILE_DIR = "/User/office_attendance/2025"
-MOCKED_FILE_PATH = f"{MOCKED_FILE_DIR}/{MOCKED_FILE_NAME}"
-MOCKED_ALREADY_LOGGED_MESSAGE = "Attendance already logged for Sat-26-Jul \n"
+MOCKED_DATE = datetime(2025, 7, 18)
 
+@patch('src.logger.get_filename', return_value="Jul_2025.txt")
+@patch('src.logger.get_file_path', return_value="/fake/path/Jul_2025.txt")
+@patch('src.logger.format_date', return_value="Fri-18-Jul")
+@patch('src.logger.get_dir_path')
+class TestLogger:
 
-def test_make_file_name():
-    logger = Logger(MOCKED_BASE_DIR)
-    file_name = logger.make_file_name(MOCKED_DATE)
+    def test_logger_initialization(self, mock_get_dir_path, mock_format_date, mock_get_file_path, _mock_get_filename):
+        logger = Logger(date=MOCKED_DATE)
 
-    assert file_name == "Jul_2025.txt"
+        assert logger.date == MOCKED_DATE
+        assert logger.file_name == "Jul_2025.txt"
+        assert logger.file_path == "/fake/path/Jul_2025.txt"
+        assert logger.date_formatted == "Fri-18-Jul"
 
-def test_make_file_dir():
-    logger = Logger(MOCKED_BASE_DIR)
-    dir = logger.make_file_dir(MOCKED_DATE)
+    def test_log_attendance_writes_new_entry(self, mock_get_dir, mock_format_date, mock_get_path, _mock_get_filename):
+        m = mock_open()
+        with patch("builtins.open", m):
+            logger = Logger(date=MOCKED_DATE)
+            logger.log_attendance()
 
-    assert dir == "/User/office_attendance/2025"
+        m.assert_called_with("/fake/path/Jul_2025.txt", "a")
 
-def test_format_date():
-    logger = Logger(MOCKED_BASE_DIR)
-    date = logger.make_format_date(MOCKED_DATE)
+        handle = m()
+        handle.write.assert_called_once_with("You were in the office on Fri-18-Jul\n")
 
-    assert date == "Sat-26-Jul"
+    def test_log_attendance_successfully_log_date(self, mock_get_dir, mock_format_date, mock_get_path, mock_get_filename):
+        existing_content = "Some other log\nYou were in the office on Fri-18-Jul\n"
+        m = mock_open(read_data=existing_content)
 
-def test_make_already_logged_message():
-    logger = Logger(MOCKED_BASE_DIR)
-    message = logger.make_already_logged_message(MOCKED_FORMATTED_DATE)
+        with patch("builtins.open", m):
+            logger = Logger(date=MOCKED_DATE)
+            logger.log_attendance()
 
-    assert message == "Attendace alredy logged for Sat-26-Jul \n"
+        m.assert_called_once_with("/fake/path/Jul_2025.txt", "r")
 
-@patch('builtins.print')
-@patch('src.logger.Logger.make_file_dir')
-@patch('src.logger.Logger.make_format_date')
-@patch('builtins.open', new_callable=mock_open)
-def test_write_to_file(mock_open, mock_make_format_date,mock_make_file_dir, mock_print):
-    logger = Logger(MOCKED_BASE_DIR)
-
-    mock_make_file_dir.return_value = MOCKED_FILE_DIR
-    mock_make_format_date.return_value = MOCKED_FORMATTED_DATE
-
-    result = logger.write_to_file(MOCKED_FILE_DIR, MOCKED_FORMATTED_DATE)
-
-    mock_open().write.assert_called_once_with(
-        f"You were in the office on {MOCKED_FORMATTED_DATE}\n"
-    )
-
-@patch('src.logger.Logger.write_to_file')
-@patch('os.makedirs')
-@patch('src.logger.datetime')
-@patch('src.logger.Logger.make_file_dir')
-@patch('src.logger.Logger.make_file_name')
-@patch('src.logger.Logger.check_log_date')
-@patch('src.logger.Logger.make_format_date')
-@patch('builtins.open', new_callable=mock_open)
-@patch('src.logger.Logger.make_already_logged_message')
-def test_log_attendance_successfully_log_date(
-    mock_make_already_logged_message,
-    mock_open,
-    mock_make_format_date,
-    mock_check_log_date,
-    mock_make_file_name,
-    mock_make_file_dir,
-    mock_datetime,
-    mock_makedir,
-    mock_write_to_file):
-
-    logger = Logger(MOCKED_BASE_DIR)
-
-    mock_datetime.now.return_value = MOCKED_DATE
-    mock_make_file_name.return_value = MOCKED_FILE_NAME
-    mock_make_file_dir.return_value = MOCKED_FILE_DIR
-    mock_make_format_date.return_value = MOCKED_FORMATTED_DATE
-    mock_make_already_logged_message.return_value = MOCKED_ALREADY_LOGGED_MESSAGE
-    mock_write_to_file.return_value = True
-    mock_check_log_date.return_value = False
-
-    result = logger.log_attendance()
-
-    mock_datetime.now.assert_called_once()
-    mock_make_file_name.assert_called_once_with(MOCKED_DATE)
-    mock_make_file_dir.assert_called_once_with(MOCKED_DATE)
-    mock_make_format_date.assert_called_once_with(MOCKED_DATE)
-
-    mock_make_already_logged_message.assert_not_called
-
-    mock_check_log_date.assert_called_once_with(MOCKED_FORMATTED_DATE, MOCKED_FILE_PATH)
-    mock_write_to_file.assert_called_once_with(MOCKED_FILE_PATH, MOCKED_FORMATTED_DATE)
-
-    assert result == True
+        handle = m()
+        handle.write.assert_not_called()

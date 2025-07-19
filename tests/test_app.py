@@ -1,10 +1,18 @@
-import pytest
 import subprocess
 from datetime import datetime
-from unittest.mock import patch, MagicMock
+from unittest.mock import patch
 from src.app import AttendanceChecker
 
-MOCKED_CURRENT_DATE = datetime(2025, 7, 15, 10, 0, 0)
+MOCKED_DATE = datetime(2025, 7, 15, 10, 0, 0)
+
+
+@patch('src.app.now', return_value=MOCKED_DATE)
+def test_attendance_checker_initialization(mock_now):
+    checker = AttendanceChecker(wifi_name="TestWifi")
+
+    assert checker.wifi_name == "TestWifi"
+    assert checker.wifi_interface == "en0"
+    assert checker.date == MOCKED_DATE
 
 
 def test_get_wifi_list_successfully(monkeypatch):
@@ -15,6 +23,7 @@ def test_get_wifi_list_successfully(monkeypatch):
         "\tWifi_number_3\n"
         "\tWifi_number_4\n"
     )
+
     def mock_check_output(*args, **kwargs):
         return fake_output
 
@@ -39,7 +48,7 @@ def test_get_conected_wifi_ssid_fails(monkeypatch):
     assert result == "Warning: no wifi available to connect."
 
 def test_get_conected_wifi_ssid_return_sucessfully(monkeypatch):
-    fake_list = ["Wifi list:","My Wifi","Some other wifi"]
+    fake_list = ["Wifi list:", "My Wifi", "Some other wifi"]
 
     with patch('src.app.AttendanceChecker.get_wifi_list', return_value=fake_list):
         manager = AttendanceChecker()
@@ -49,8 +58,8 @@ def test_get_conected_wifi_ssid_return_sucessfully(monkeypatch):
 
 def test_check_wifi_matches_WORK_WIFI(monkeypatch):
     with patch("src.app.WORK_WIFI", "My Wifi"), \
-        patch.object(AttendanceChecker, "get_connected_wifi_ssid", return_value="My Wifi"), \
-        patch("src.app.Logger") as MockLogger:
+         patch.object(AttendanceChecker, "get_connected_wifi_ssid", return_value="My Wifi"), \
+         patch("src.app.Logger") as MockLogger:
 
         checker = AttendanceChecker(wifi_name="My Wifi")
         result = checker.check_wifi()
@@ -58,9 +67,9 @@ def test_check_wifi_matches_WORK_WIFI(monkeypatch):
         MockLogger.return_value.log_attendance.assert_called_once()
         assert result == "Attendance logged successfully."
 
-@patch('src.app.datetime')
+@patch('src.app.now', return_value=MOCKED_DATE)
 def test_check_wifi_does_not_matches_WORK_WIFI(mock_datetime):
-    mock_datetime.now.return_value = MOCKED_CURRENT_DATE
+    mock_datetime.now.return_value = MOCKED_DATE
     with patch.object(AttendanceChecker, "get_connected_wifi_ssid", return_value="My Wifi"):
         with patch("src.app.Logger") as MockLogger:
 
@@ -68,4 +77,4 @@ def test_check_wifi_does_not_matches_WORK_WIFI(mock_datetime):
             result = checker.check_wifi()
 
             MockLogger.return_value.log_attendance.assert_not_called()
-            assert result == f"Looks like your are not in the office today {MOCKED_CURRENT_DATE}"
+            assert result == f"Looks like your are not in the office today {MOCKED_DATE}"

@@ -1,14 +1,15 @@
 import subprocess
-from datetime import datetime
 from subprocess import PIPE
 from .config import WORK_WIFI
 from .logger import Logger
+from .utils.time_provider import now
 
 
 class AttendanceChecker:
     def __init__(self, wifi_interface="en0", wifi_name=WORK_WIFI):
         self.wifi_interface = wifi_interface
         self.wifi_name = wifi_name
+        self.date = now()
 
     def get_wifi_list(self):
         wifi_list = subprocess.check_output(
@@ -29,12 +30,11 @@ class AttendanceChecker:
             return current_network_ssid
 
     def check_wifi(self):
-        current_date = datetime.now()
         current_wifi = self.get_connected_wifi_ssid()
 
         if current_wifi.strip() == self.wifi_name.strip():
-            logger = Logger()
+            logger = Logger(self.date)
             logger.log_attendance()
             return "Attendance logged successfully."
         else:
-            return f"Looks like your are not in the office today {current_date}"
+            return f"Looks like your are not in the office today {self.date}"
