@@ -7,8 +7,8 @@ def main():
     checker = AttendanceChecker()
     result = checker.check_wifi()
     print(f"Result: {result}")
-    check = CheckAverage()
-    print(check.meeting_attendance())
+    summary = CheckAverage()
+    summary.write_summary_to_file()
 
 
 if __name__ == "__main__":
