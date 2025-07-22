@@ -15,6 +15,7 @@ def get_day_number(date):
 def get_month(date):
     return date.strftime("%b")
 
+
 # """Returns the current month number. """
 def get_month_number(date):
     return date.strftime("%m")

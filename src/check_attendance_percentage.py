@@ -55,7 +55,8 @@ class CheckAttendancePercentage:
             Working days this month     : {working_days}
             Percentage                  : {attendace}
             -----------------------------------
-            """)
+            """
+        )
 
         return summary
 
@@ -65,7 +66,7 @@ class CheckAttendancePercentage:
         lines = []
 
         try:
-            with open(self.file_path, 'r', encoding='utf-8') as f:
+            with open(self.file_path, "r", encoding="utf-8") as f:
                 lines = f.readlines()  # Read all lines once
         except FileNotFoundError:
             print(f"File '{self.file_path}' not found")
@@ -77,18 +78,18 @@ class CheckAttendancePercentage:
         target_index = line_number - 1
 
         padding_needed = target_index - len(lines)
-        lines.extend(['\n'] * padding_needed)  # Add empty line
+        lines.extend(["\n"] * padding_needed)  # Add empty line
 
         for i, line_content in enumerate(lines):
             if "Summary" in line_content:
                 del lines[i:]
                 lines[i - 1] = summary
-                print('updated')
+                print("updated")
             else:
                 lines[-1] = summary
 
         try:
-            with open(self.file_path, 'w', encoding='utf-8') as f:
+            with open(self.file_path, "w", encoding="utf-8") as f:
                 f.writelines(lines)
             print(f"Successfully wrote to line {line_number} in '{self.file_path}'.")
         except Exception as e:
