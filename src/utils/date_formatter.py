@@ -16,6 +16,11 @@ def get_month(date):
     return date.strftime("%b")
 
 
+# """Returns the current month number. """
+def get_month_number(date):
+    return date.strftime("%m")
+
+
 # """Returns the current year. """
 def get_year(date):
     return date.year

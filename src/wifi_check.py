@@ -5,7 +5,7 @@ from .logger import Logger
 from .utils.time_provider import now
 
 
-class AttendanceChecker:
+class WifiCheck:
     def __init__(self, wifi_interface="en0", wifi_name=WORK_WIFI):
         self.wifi_interface = wifi_interface
         self.wifi_name = wifi_name
