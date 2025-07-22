@@ -39,4 +39,4 @@ then
 
 to check if venv is active `echo $VIRTUAL_ENV`
 
-to run manually the program run python3 -m src.entry_point
+to run manually the program run python3 -m src.main

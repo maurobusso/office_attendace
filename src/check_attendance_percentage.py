@@ -2,10 +2,10 @@ import calendar
 from .utils.date_formatter import get_file_path, get_month_number, get_year
 from .utils.time_provider import now
 from .config import MINIMUM_ATTENDANCE
-# from datetime import datetime
+import textwrap
 
 
-class CheckAverage:
+class CheckAttendancePercentage:
     def __init__(self, minimum=MINIMUM_ATTENDANCE):
         self.minimum = minimum
         self.date = now()
@@ -29,30 +29,33 @@ class CheckAverage:
 
     def get_days_in(self):
         days_in = 0
-        # make sure to count only ines with the content no empty lines
         with open(self.file_path, "r") as file:
             for line in file:
-                days_in += 1
+                if "You were in the office on" in line:
+                    days_in += 1
         return days_in
 
     def meeting_attendance(self):
         days_in = self.get_days_in()
         working_days = self.get_working_days()
-        average = (days_in / working_days) * 100
+        percentage = (days_in / working_days) * 100
 
-        return average
+        return percentage
 
     def _make_summary(self):
         working_days = self.get_working_days()
         days_in = self.get_days_in()
         attendace = self.meeting_attendance()
 
-        summary = f"""
-                    ---------------------------------------
-                    You have been in the office : {days_in}\n
-                    Working days this month     : {working_days}\n
-                    Percentage                  : {attendace}\n
-                    """
+        # !!Calculation needs fixing
+        summary = textwrap.dedent(
+            f"""
+            ------------- Summary -------------
+            You have been in the office : {days_in}
+            Working days this month     : {working_days}
+            Percentage                  : {attendace}
+            -----------------------------------
+            """)
 
         return summary
 
@@ -60,32 +63,33 @@ class CheckAverage:
         line_number = 24
         summary = self._make_summary()
         lines = []
+
         try:
             with open(self.file_path, 'r', encoding='utf-8') as f:
-                lines = f.readlines()
+                lines = f.readlines()  # Read all lines once
         except FileNotFoundError:
+            print(f"File '{self.file_path}' not found")
+            lines = []  # Keep lines as empty to allow padding
+        except Exception as e:
+            print(f"Error reading file: {e}")
             return
 
-        # Adjust line_number to 0-based index
         target_index = line_number - 1
 
-        # If the target line is beyond the current end of the file,
-        # pad with empty lines until the target index
         padding_needed = target_index - len(lines)
-        lines.extend(['\n'] * padding_needed)  # Add empty lines
-        lines.append(summary + '\n')
+        lines.extend(['\n'] * padding_needed)  # Add empty line
 
-        # Step 3: Write the entire modified content back to the file
+        for i, line_content in enumerate(lines):
+            if "Summary" in line_content:
+                del lines[i:]
+                lines[i - 1] = summary
+                print('updated')
+            else:
+                lines[-1] = summary
+
         try:
             with open(self.file_path, 'w', encoding='utf-8') as f:
                 f.writelines(lines)
             print(f"Successfully wrote to line {line_number} in '{self.file_path}'.")
         except Exception as e:
             print(f"Error writing to file: {e}")
-
-            print("summary updated")
-
-    # def check_if_summary is alredy written then update it
-
-# check = CheckAverage(datetime(2025, 7, 18))
-# check.write_summary_to_file()
