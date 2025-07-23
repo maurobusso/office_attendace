@@ -31,3 +31,5 @@ class Logger:
             return False
         except FileNotFoundError:
             return False
+
+        # !! at the moment no new logs are added i think the get removed by the summary every time it runs maybe
