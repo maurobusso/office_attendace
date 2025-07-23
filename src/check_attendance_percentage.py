@@ -60,37 +60,30 @@ class CheckAttendancePercentage:
 
         return summary
 
-    def write_summary_to_file(self):
-        line_number = 24
-        summary = self._make_summary()
-        lines = []
-
+    def load_and_update_content(self):
+        content_lines = []
         try:
             with open(self.file_path, "r", encoding="utf-8") as f:
-                lines = f.readlines()  # Read all lines once
+                for line in f:
+                    if "Summary" in line:
+                        break
+                    content_lines.append(line.strip())
         except FileNotFoundError:
-            print(f"File '{self.file_path}' not found")
-            lines = []  # Keep lines as empty to allow padding
-        except Exception as e:
-            print(f"Error reading file: {e}")
-            return
+            print(f"File '{self.file_path}' not found. A new one may be created.")
 
-        target_index = line_number - 1
+        while content_lines and not content_lines[-1]:
+            content_lines.pop()
 
-        padding_needed = target_index - len(lines)
-        lines.extend(["\n"] * padding_needed)  # Add empty line
+        summary = self._make_summary()
+        content_lines.append(summary)
 
-        for i, line_content in enumerate(lines):
-            if "Summary" in line_content:
-                del lines[i:]
-                lines[i - 1] = summary
-                print("updated")
-            else:
-                lines[-1] = summary
+        return "\n".join(content_lines)
 
+    def write_summary_to_file(self):
+        updated_content = self.load_and_update_content()
         try:
             with open(self.file_path, "w", encoding="utf-8") as f:
-                f.writelines(lines)
-            print(f"Successfully wrote to line {line_number} in '{self.file_path}'.")
+                f.write(updated_content)
+            print(f"Successfully wrote summary to '{self.file_path}'.")
         except Exception as e:
             print(f"Error writing to file: {e}")
