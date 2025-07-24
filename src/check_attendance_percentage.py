@@ -59,46 +59,39 @@ class CheckAttendancePercentage:
         return summary
 
     def load_content(self):
-        content_lines = []
-
-        try:
-            with open(self.file_path, "r", encoding="utf-8") as f:
-                for line in f:
-                    if "Summary" in line:
-                        break
-                    content_lines.append(line.strip())
-        except FileNotFoundError:
-            print(f"File '{self.file_path}' not found. A new one may be created.")
-
-        while content_lines and not content_lines[-1]:
-            content_lines.pop()
-
-    def load_content(self):
         summary = self._make_summary()
         content_lines = []
 
         try:
             with open(self.file_path, "r", encoding="utf-8") as f:
                 for line in f:
-                    if "Summary" in line:
-                        break
                     content_lines.append(line.strip())
         except FileNotFoundError:
             print(f"File '{self.file_path}' not found. A new one may be created.")
 
         while content_lines and not content_lines[-1]:
             content_lines.pop()
-
-        summary = self._make_summary()
         content_lines.append(summary)
+        return content_lines  # array of strings
 
-        return "\n".join(content_lines)
+    def remove_old_summary(self):
+        array = self.load_content()
+        return [line for line in array if "You were in the office on" in line]
+        # It reads as: "Create a new list containing every line from the content_lines list,
+        # but only if the phrase "You were in the office on" is found inside that line.
 
-    def write_summary_to_file(self):
-        updated_content = self.load_content()
+    def update_summary(self):
+        summary = self._make_summary()
+        array = self.remove_old_summary()
+        array.append(summary)
+        return array
+
+    def write_to_file(self):
+        array = self.update_summary()
+        string = "\n".join(array)
         try:
             with open(self.file_path, "w", encoding="utf-8") as f:
-                f.write(updated_content)
-            print(f"Successfully wrote summary to '{self.file_path}'.")
+                f.write(string)
+                print(f"Successfully wrote summary to '{self.file_path}'.")
         except Exception as e:
             print(f"Error writing to file: {e}")
