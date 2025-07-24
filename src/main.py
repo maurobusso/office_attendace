@@ -7,8 +7,8 @@ def main():
     checker = WifiCheck()
     result = checker.check_wifi()
     print(f"Result: {result}")
-    summary = CheckAttendancePercentage()
-    summary.write_to_file()
+    check_percentage = CheckAttendancePercentage()
+    check_percentage.write_summary_to_file()
 
 
 if __name__ == "__main__":

@@ -15,7 +15,7 @@ class CheckAttendancePercentage:
 
     def get_working_days(self):
         # does not keep in account bank holidays
-        weekday_count = 0
+        working_days = 0
         cal = calendar.Calendar()
         year = int(self.year)
         month = int(self.month)
@@ -24,8 +24,8 @@ class CheckAttendancePercentage:
             for i, day in enumerate(week):
                 if day == 0 or i >= 5:
                     continue
-                weekday_count += 1
-        return weekday_count
+                working_days += 1
+        return working_days
 
     def get_days_in(self):
         days_in = 0
@@ -46,6 +46,8 @@ class CheckAttendancePercentage:
         working_days = self.get_working_days()
         days_in = self.get_days_in()
         attendace = self.meeting_attendance()
+
+        # !!Calculation needs fixing
         summary = textwrap.dedent(
             f"""
             ------------- Summary -------------
@@ -55,14 +57,18 @@ class CheckAttendancePercentage:
             -----------------------------------
             """
         )
+
         return summary
 
-    def load_and_update_content(self):
+    def load_content(self):
         summary = self._make_summary()
         content_lines = []
+
         try:
             with open(self.file_path, "r", encoding="utf-8") as f:
                 for line in f:
+                    if "Summary" in line:
+                        break
                     content_lines.append(line.strip())
         except FileNotFoundError:
             print(f"File '{self.file_path}' not found. A new one may be created.")
@@ -70,37 +76,16 @@ class CheckAttendancePercentage:
         while content_lines and not content_lines[-1]:
             content_lines.pop()
 
+        summary = self._make_summary()
         content_lines.append(summary)
+
         return "\n".join(content_lines)
 
-    # def write_summary_to_file(self):
-    #     updated_content = self.load_and_update_content()
-    #     try:
-    #         with open(self.file_path, "w", encoding="utf-8") as f:
-    #             f.write(updated_content)
-    #         print(f"Successfully wrote summary to '{self.file_path}'.")
-    #     except Exception as e:
-    #         print(f"Error writing to file: {e}")
-
-    def remove_old_summary(self):
-        array = self.load_and_update_content()
-        for i in array:
-            print(i)
-            if "You were in the office on" not in i:
-                del array[i]
-        return array
-
-    def update_summary(self):
-        summary = self._make_summary()
-        array = self.remove_old_summary()
-        array.append(summary)
-        return array
-
-    def write_to_file(self):
-        array = self.update_summary()
+    def write_summary_to_file(self):
+        updated_content = self.load_content()
         try:
             with open(self.file_path, "w", encoding="utf-8") as f:
-                f.write(array)
+                f.write(updated_content)
             print(f"Successfully wrote summary to '{self.file_path}'.")
         except Exception as e:
             print(f"Error writing to file: {e}")
