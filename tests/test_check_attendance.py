@@ -54,3 +54,14 @@ class TestCheckAttendancePercentage:
         percentage = checker.meeting_attendance()
 
         assert percentage == 35
+
+    @patch('src.check_attendance_percentage.CheckAttendancePercentage.get_days_in', return_value=7)
+    @patch('src.check_attendance_percentage.CheckAttendancePercentage.get_working_days', return_value=20)
+    @patch('src.check_attendance_percentage.CheckAttendancePercentage.meeting_attendance', return_value=35)
+    def test_make_summary(self, mock_get_days_in, mock_get_working_days, mock_meeting_attendance):
+        checker = CheckAttendancePercentage()
+        summary = checker._make_summary()
+
+        assert "You have been in the office : 7" in summary
+        assert "Working days this month     : 20" in summary
+        assert "Percentage                  : 35" in summary

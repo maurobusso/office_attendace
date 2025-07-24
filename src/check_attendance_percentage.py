@@ -47,7 +47,6 @@ class CheckAttendancePercentage:
         days_in = self.get_days_in()
         attendace = self.meeting_attendance()
 
-        # !!Calculation needs fixing
         summary = textwrap.dedent(
             f"""
             ------------- Summary -------------
@@ -57,8 +56,22 @@ class CheckAttendancePercentage:
             -----------------------------------
             """
         )
-
         return summary
+
+    def load_content(self):
+        content_lines = []
+
+        try:
+            with open(self.file_path, "r", encoding="utf-8") as f:
+                for line in f:
+                    if "Summary" in line:
+                        break
+                    content_lines.append(line.strip())
+        except FileNotFoundError:
+            print(f"File '{self.file_path}' not found. A new one may be created.")
+
+        while content_lines and not content_lines[-1]:
+            content_lines.pop()
 
     def load_content(self):
         summary = self._make_summary()
