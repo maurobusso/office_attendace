@@ -1,3 +1,4 @@
+from datetime import datetime
 from unittest.mock import patch, mock_open
 from src.check_attendance_percentage import CheckAttendancePercentage
 
@@ -9,6 +10,7 @@ FAKE_FILE_CONTENT = (
 )
 
 FAKE_FILE_CONTENT_ZERO = "Some other random line\n"
+MOCKED_DATE = datetime(2025, 7, 15, 10, 0, 0)
 
 
 class TestCheckAttendancePercentage:
@@ -24,7 +26,8 @@ class TestCheckAttendancePercentage:
         assert check_attendance.month == "07"
         assert check_attendance.year == "2025"
 
-    def test_get_working_days(self):
+    @patch('src.check_attendance_percentage.now', return_value=MOCKED_DATE)
+    def test_get_working_days(self, mock_now):
         check_attendance = CheckAttendancePercentage(minimum=MINIMUM)
         result = check_attendance.get_working_days()
 
@@ -43,3 +46,11 @@ class TestCheckAttendancePercentage:
             days_in = checker.get_days_in()
 
             assert days_in == 2
+
+    @patch('src.check_attendance_percentage.CheckAttendancePercentage.get_days_in', return_value=7)
+    @patch('src.check_attendance_percentage.CheckAttendancePercentage.get_working_days', return_value=20)
+    def test_meeting_attendance(self, mock_get_days_in, mock_get_working_days):
+        checker = CheckAttendancePercentage()
+        percentage = checker.meeting_attendance()
+
+        assert percentage == 35
