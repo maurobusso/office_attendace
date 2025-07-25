@@ -1,5 +1,6 @@
-# What is this project
+# What is this project?
 
+This is a project I created after finding a solution to track my office attendance that would not relying on me remebering to tick my presence on google calendare or anywhere else.
 
 # Set up
 
