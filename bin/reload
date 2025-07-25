@@ -1,0 +1,15 @@
+#!/bin/bash
+
+DEST="$HOME/Library/LaunchAgents"
+FILE_NAME="com.mauro.attendance.plist"
+FILE_PATH="$DEST/$FILE_NAME"
+
+cp /Users/mauro.busso/Dev/office_attendace/schedule/com.mauro.attendance.plist "$DEST"
+
+# The `2>/dev/null` suppresses errors if the service wasn't already loaded.
+launchctl unload "$FULL_PATH" 2>/dev/null
+
+# Load the new version of the service.
+launchctl load "$FULL_PATH"
+
+echo "Service reloaded successfully."

@@ -13,7 +13,7 @@ Unfortunatelly this means it would not work on a windows machine.
 
 To change the schedule go on `/schedule` there are one file for "production" and one for testing.
 
-They are in this repo just for version control, when you want to schedule it you need to copy it to `~/Library/LaunchAgents/`. I created a script for that so you can simply run `bin/launch`.
+They are in this repo just for version control, when you want to schedule it you need to copy it to `~/Library/LaunchAgents/`. I created a script for that so you can simply run `bin/reload`.
 
 
 The `com.mauro.attendance.plist` will run Run every weekday Mon to Fri at 11am.
@@ -24,7 +24,7 @@ this command will manually start it `launchctl start com.mauro.attendance`
 for testing simila thing just remeber to unload the job
 
 
-To check the list of processes run `launchctl list | grep com.mauro.attendanc`
+To check the list of processes run `launchctl list | grep com.mauro.attendance`
 -       1       com.mauro.attendance.test
 -       0       com.mauro.attendance
 
