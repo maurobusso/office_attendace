@@ -4,3 +4,4 @@ black
 pytest-cov
 pyfakefs
 numpy
+deptry
