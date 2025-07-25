@@ -84,6 +84,7 @@ class CheckAttendancePercentage:
         summary = self._make_summary()
         array = self.remove_old_summary()
         array.append(summary)
+
         return array
 
     def write_to_file(self):
