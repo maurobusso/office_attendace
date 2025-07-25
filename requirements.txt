@@ -1,7 +1,0 @@
-pytest
-flake8
-black
-pytest-cov
-pyfakefs
-numpy
-deptry
