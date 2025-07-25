@@ -15,7 +15,7 @@ class CheckAttendancePercentage:
 
     def get_working_days(self):
         # does not keep in account bank holidays
-        weekday_count = 0
+        working_days = 0
         cal = calendar.Calendar()
         year = int(self.year)
         month = int(self.month)
@@ -24,8 +24,8 @@ class CheckAttendancePercentage:
             for i, day in enumerate(week):
                 if day == 0 or i >= 5:
                     continue
-                weekday_count += 1
-        return weekday_count
+                working_days += 1
+        return working_days
 
     def get_days_in(self):
         days_in = 0
@@ -47,7 +47,6 @@ class CheckAttendancePercentage:
         days_in = self.get_days_in()
         attendace = self.meeting_attendance()
 
-        # !!Calculation needs fixing
         summary = textwrap.dedent(
             f"""
             ------------- Summary -------------
@@ -57,40 +56,43 @@ class CheckAttendancePercentage:
             -----------------------------------
             """
         )
-
         return summary
 
-    def write_summary_to_file(self):
-        line_number = 24
+    def load_content(self):
         summary = self._make_summary()
-        lines = []
+        content_lines = []
 
         try:
             with open(self.file_path, "r", encoding="utf-8") as f:
-                lines = f.readlines()  # Read all lines once
+                for line in f:
+                    content_lines.append(line.strip())
         except FileNotFoundError:
-            print(f"File '{self.file_path}' not found")
-            lines = []  # Keep lines as empty to allow padding
-        except Exception as e:
-            print(f"Error reading file: {e}")
-            return
+            print(f"File '{self.file_path}' not found. A new one may be created.")
 
-        target_index = line_number - 1
+        while content_lines and not content_lines[-1]:
+            content_lines.pop()
+        content_lines.append(summary)
+        return content_lines  # array of strings
 
-        padding_needed = target_index - len(lines)
-        lines.extend(["\n"] * padding_needed)  # Add empty line
+    def remove_old_summary(self):
+        array = self.load_content()
+        return [line for line in array if "You were in the office on" in line]
+        # It reads as: "Create a new list containing every line from the content_lines list,
+        # but only if the phrase "You were in the office on" is found inside that line.
 
-        for i, line_content in enumerate(lines):
-            if "Summary" in line_content:
-                del lines[i:]
-                lines[i - 1] = summary
-                print("updated")
-            else:
-                lines[-1] = summary
+    def update_summary(self):
+        summary = self._make_summary()
+        array = self.remove_old_summary()
+        array.append(summary)
 
+        return array
+
+    def write_to_file(self):
+        array = self.update_summary()
+        string = "\n".join(array)
         try:
             with open(self.file_path, "w", encoding="utf-8") as f:
-                f.writelines(lines)
-            print(f"Successfully wrote to line {line_number} in '{self.file_path}'.")
+                f.write(string)
+                print(f"Successfully wrote summary to '{self.file_path}'.")
         except Exception as e:
             print(f"Error writing to file: {e}")
