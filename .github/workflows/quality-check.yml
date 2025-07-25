@@ -12,12 +12,12 @@ quality-checks:
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install black, deptry
+          pip install black deptry
 
       - name: Format check with black
         id: Format_checking
         run: black --check src/
 
       - name: Dependency checks
-        id: Dependency checks
+        id: Dependency_checks
         run: deptry .
