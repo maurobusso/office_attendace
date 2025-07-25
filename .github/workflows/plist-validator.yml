@@ -1,6 +1,6 @@
 # .github/workflows/plist-validator.yml
 
-name: validate .plist files linting
+name: validate plist files
 
 on:
   push:
