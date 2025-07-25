@@ -4,18 +4,8 @@ name: validate .plist files linting
 
 on:
   push:
-    branches:
-      - main
-    paths:
-      - "schedule/com.mauro.attendance.plist"
-      - ".github/workflows/plist-validator.yml" # Rerun if the workflow file itself changes
-
   pull_request:
-    branches:
-      - main
-    paths:
-      - "schedule/com.mauro.attendance.plist"
-      - ".github/workflows/plist-validator.yml"
+    branches: [main]
 
   workflow_dispatch:
 

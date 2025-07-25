@@ -1,4 +1,12 @@
-quality-checks:
+name: Linting checks
+
+on:
+  push:
+  pull_request:
+    branches: [main]
+
+jobs:
+  linting_checks:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code

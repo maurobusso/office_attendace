@@ -1,3 +1,10 @@
+name: Quality checks
+
+on:
+  push:
+  pull_request:
+    branches: [main]
+
 quality-checks:
     runs-on: ubuntu-latest
     steps:
