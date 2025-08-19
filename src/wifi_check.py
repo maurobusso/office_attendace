@@ -16,14 +16,14 @@ class WifiCheck:
         try:
             result = subprocess.run(
                 command,
-                shell=True,           # Necessary for pipes and complex commands
+                shell=True,  # Necessary for pipes and complex commands
                 capture_output=True,  # Captures stdout and stderr
-                text=True,            # Decodes stdout/stderr as text
-                check=True            # Raises an exception if the command fails
+                text=True,  # Decodes stdout/stderr as text
+                check=True,  # Raises an exception if the command fails
             )
             return result.stdout.strip()
         except subprocess.CalledProcessError:
-            return 'Not connected to wifi'
+            return "Not connected to wifi"
 
     def check_wifi(self):
         current_wifi = self.get_current_ssid()
