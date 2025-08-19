@@ -16,10 +16,10 @@ class WifiCheck:
         try:
             result = subprocess.run(
                 command,
-                shell=True,             # Necessary for pipes and complex commands
-                capture_output=True,    # Captures stdout and stderr
-                text=True,              # Decodes stdout/stderr as text
-                check=True,             # Raises an exception if the command fails
+                shell=True,  # Necessary for pipes and complex commands
+                capture_output=True,  # Captures stdout and stderr
+                text=True,  # Decodes stdout/stderr as text
+                check=True,  # Raises an exception if the command fails
             )
             return result.stdout.strip()
         except subprocess.CalledProcessError:

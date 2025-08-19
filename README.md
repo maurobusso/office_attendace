@@ -6,8 +6,8 @@ This is a project I created after finding a solution to track my office attendan
 
 First thing you need to do is to create a `config.py` file in the src folder
 I set 2 constant:
-    WORK_WIFI -> The name of the wifi of your workplace
-    BASE_DIR -> The directory where the logged attendance dates will be recorded
+WORK_WIFI -> The name of the wifi of your workplace
+BASE_DIR -> The directory where the logged attendance dates will be recorded
 
 # LauncD
 
@@ -25,8 +25,8 @@ I you want to manually trigger an execution, run this command `launchctl start c
 
 Similar thing for testing but remeber to unload the job after.
 
-
 To check the list of processes run `launchctl list | grep com.mauro.attendance`
+
 -       1       com.mauro.attendance.test
 -       0       com.mauro.attendance
 
@@ -44,3 +44,5 @@ then `deactivate`
 to check if venv is active `echo $VIRTUAL_ENV`
 
 to run manually the program run `python3 -m src.main`
+
+To have a better view of logs go on Console.app -> log reports -> launchd.log
