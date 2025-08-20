@@ -1,5 +1,6 @@
 from .utils.date_formatter import get_filename, get_dir_path, get_file_path, format_date
 
+
 # needs more testing
 class Logger:
     def __init__(self, date):
