@@ -11,7 +11,8 @@ class WifiCheck:
         self.date = now()
 
     def get_current_ssid(self):
-        command = "system_profiler SPAirPortDataType | awk '/Current Network/ {getline;$1=$1;print $0 | \"tr -d ':'\";exit}'"
+        # command = "system_profiler SPAirPortDataType | awk '/Current Network/ {getline;$1=$1;print $0 | \"tr -d ':'\";exit}'"
+        command = "system_profiler SPAirPortDataType | awk '/Current Network/ {getline;print;exit}'"
 
         try:
             result = subprocess.run(
@@ -21,8 +22,11 @@ class WifiCheck:
                 text=True,  # Decodes stdout/stderr as text
                 check=True,  # Raises an exception if the command fails
             )
+            print(result)
+            print(result.stdout.strip())
             return result.stdout.strip()
         except subprocess.CalledProcessError:
+            # this never runs because if not connected awk return an empty string i think
             return "Not connected to wifi"
 
     def check_wifi(self):

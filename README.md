@@ -9,7 +9,7 @@ I set 2 constant:
 WORK_WIFI -> The name of the wifi of your workplace
 BASE_DIR -> The directory where the logged attendance dates will be recorded
 
-# LauncD
+# Launcd
 
 To run this program automatically I used LaunchD [https://developer.apple.com/library/archive/documentation/MacOSX/Conceptual/BPSystemStartup/Chapters/CreatingLaunchdJobs.html]
 (Unfortunatelly this means it would not work on a windows machine.)
