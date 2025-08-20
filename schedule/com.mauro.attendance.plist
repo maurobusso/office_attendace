@@ -58,6 +58,6 @@
     <key>StandardOutPath</key>
     <string>/Users/mauro.busso/Dev/office_attendace/logs/launchd.log</string>
     <key>StandardErrorPath</key>
-    <string>/Users/mauro.busso/Dev/office_attendace/logs/launchd.log</string>
+    <string>/Users/mauro.busso/Dev/office_attendace/logs/launchd_errors.log</string>
 </dict>
 </plist>

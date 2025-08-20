@@ -1,5 +1,4 @@
 import subprocess
-from subprocess import PIPE
 from .config import WORK_WIFI
 from .logger import Logger
 from .utils.time_provider import now
@@ -11,26 +10,27 @@ class WifiCheck:
         self.wifi_name = wifi_name
         self.date = now()
 
-    def get_wifi_list(self):
-        wifi_list = subprocess.check_output(
-            ["networksetup", "-listpreferredwirelessnetworks", self.wifi_interface],
-            encoding="utf8",
-            stderr=PIPE,
-        )
-        lines = [line.strip() for line in wifi_list.strip().split("\n")]
-        return lines
+    def get_current_ssid(self):
+        # command = "system_profiler SPAirPortDataType | awk '/Current Network/ {getline;$1=$1;print $0 | \"tr -d ':'\";exit}'"
+        command = "system_profiler SPAirPortDataType | awk '/Current Network/ {getline;print;exit}'"
 
-    def get_connected_wifi_ssid(self):
-        wifi_list = self.get_wifi_list()
-        if len(wifi_list) < 2:
-            return "Warning: no wifi available to connect."
-        else:
-            current_network_ssid = wifi_list[1].replace("\t", "")
-            # Remove any tab characters from the line (like 'tr -d "\t"')
-            return current_network_ssid
+        try:
+            result = subprocess.run(
+                command,
+                shell=True,  # Necessary for pipes and complex commands
+                capture_output=True,  # Captures stdout and stderr
+                text=True,  # Decodes stdout/stderr as text
+                check=True,  # Raises an exception if the command fails
+            )
+            print(result)
+            print(result.stdout.strip())
+            return result.stdout.strip()
+        except subprocess.CalledProcessError:
+            # this never runs because if not connected awk return an empty string i think
+            return "Not connected to wifi"
 
     def check_wifi(self):
-        current_wifi = self.get_connected_wifi_ssid()
+        current_wifi = self.get_current_ssid()
 
         if current_wifi.strip() == self.wifi_name.strip():
             logger = Logger(self.date)
