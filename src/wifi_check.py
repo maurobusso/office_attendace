@@ -11,8 +11,7 @@ class WifiCheck:
         self.date = now()
 
     def get_current_ssid(self):
-        # command = "system_profiler SPAirPortDataType | awk '/Current Network/ {getline;$1=$1;print $0 | \"tr -d ':'\";exit}'"
-        command = "system_profiler SPAirPortDataType | awk '/Current Network/ {getline;print;exit}'"
+        command = "system_profiler SPAirPortDataType | awk '/Current Network/ {getline;$1=$1;print $0 | \"tr -d ':'\";exit}'"
 
         try:
             result = subprocess.run(
