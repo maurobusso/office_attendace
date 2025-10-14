@@ -23,6 +23,9 @@ At the moment `com.mauro.attendance.plist` will run Run every weekday Mon to Fri
 
 I you want to manually trigger an execution, run this command `launchctl start com.mauro.attendance`
 
+this is where i found the commnad to get the SSID
+https://stackoverflow.com/questions/78994709/how-to-get-the-current-wi-fi-ssid-in-swift-on-macos
+
 Similar thing for testing but remeber to unload the job after.
 
 To check the list of processes run `launchctl list | grep com.mauro.attendance`
