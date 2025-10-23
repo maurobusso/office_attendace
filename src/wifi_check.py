@@ -23,8 +23,8 @@ class WifiCheck:
                 text=True,  # Decodes stdout/stderr as text
                 check=True,  # Raises an exception if the command fails
             )
-            print(result)
-            print(result.stdout.strip())
+            print(f"Result from the awk command: {result}")
+            # print(result.stdout.strip())
             return result.stdout.strip()
         except subprocess.CalledProcessError:
             # this never runs because if not connected awk return an empty string i think
@@ -36,6 +36,6 @@ class WifiCheck:
         if current_wifi.strip() == self.wifi_name.strip():
             logger = Logger(self.date)
             logger.log_attendance()
-            return "Attendance logged successfully."
+            return f"current_wifi matches {self.wifi_name.strip()}"
         else:
-            return f"Looks like your are not in the office today {self.date}"
+            return f"current_wifi is {current_wifi} so looks like your are not in the office today {self.date}"

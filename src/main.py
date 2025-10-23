@@ -3,10 +3,9 @@ from .check_attendance_percentage import CheckAttendancePercentage
 
 
 def main():
-    print("Checking attendance...")
+    print("\nChecking attendance...")
     checker = WifiCheck()
-    result = checker.check_wifi()
-    print(f"Result: {result}")
+    checker.check_wifi()
     check_percentage = CheckAttendancePercentage()
     check_percentage.write_to_file()
 

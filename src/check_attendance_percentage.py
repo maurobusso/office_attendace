@@ -93,6 +93,6 @@ class CheckAttendancePercentage:
         try:
             with open(self.file_path, "w", encoding="utf-8") as f:
                 f.write(string)
-                print(f"Successfully wrote summary to '{self.file_path}'.")
+                print(f"Successfully wrote summary to this location: {self.file_path}.")
         except Exception as e:
             print(f"Error writing to file: {e}")
