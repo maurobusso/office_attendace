@@ -1,3 +1,3 @@
-WORK_WIFI = "Funding Circle Guest"
-BASE_DIR = "/Users/mauro.busso/office_attendace"
+WORK_WIFI = "YouFibre-33F937"
+BASE_DIR = "/Users/maurobusso/office_attendace"
 MINIMUM_ATTENDANCE = 40
