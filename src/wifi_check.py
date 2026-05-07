@@ -1,5 +1,4 @@
 import subprocess
-from typing import Optional
 from .config import WORK_WIFI
 from .logger import Logger
 from .utils.time_provider import now

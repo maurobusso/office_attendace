@@ -1,6 +1,7 @@
 import os
 from pathlib import Path
 
+
 class FileHandler:
     @staticmethod
     def ensure_path_exists(file_path: str):
@@ -21,7 +22,7 @@ class FileHandler:
 
         # 3. Create the file if it doesn't exist
         if not path.exists():
-            path.touch() # Creates an empty file
+            path.touch()  # Creates an empty file
             print(f"Created file: {path}")
 
     @staticmethod

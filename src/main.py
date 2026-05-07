@@ -4,6 +4,7 @@ from .utils.date_formatter import get_file_path
 from .utils.time_provider import now
 from .file_handler import FileHandler
 
+
 def main():
     print("\nChecking attendance...")
 
@@ -21,6 +22,7 @@ def main():
     check_percentage.write_to_file()
 
     print("\nAll Done!!")
+
 
 if __name__ == "__main__":
     main()

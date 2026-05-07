@@ -1,5 +1,5 @@
-from .utils.date_formatter import get_dir_path, get_file_path, format_date
-from .file_handler import FileHandler
+from .utils.date_formatter import get_file_path, format_date
+
 
 class Logger:
     def __init__(self, date):

@@ -47,15 +47,13 @@ class CheckAttendancePercentage:
         days_in = self.get_days_in()
         attendace = self.meeting_attendance()
 
-        summary = textwrap.dedent(
-            f"""
+        summary = textwrap.dedent(f"""
             ------------- Summary -------------
             You have been in the office : {days_in}
             Working days this month     : {working_days}
             Percentage                  : {attendace}
             -----------------------------------
-            """
-        )
+            """)
         return summary
 
     def load_content(self):
