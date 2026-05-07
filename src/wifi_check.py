@@ -1,11 +1,12 @@
 import subprocess
+from typing import Optional
 from .config import WORK_WIFI
 from .logger import Logger
 from .utils.time_provider import now
 
 
 class WifiCheck:
-    def __init__(self, wifi_interface="en0", wifi_name=WORK_WIFI):
+    def __init__(self, wifi_interface: str = "en0", wifi_name: str = WORK_WIFI) -> None:
         self.wifi_interface = wifi_interface
         self.wifi_name = wifi_name
         self.date = now()
@@ -23,14 +24,13 @@ class WifiCheck:
                 text=True,  # Decodes stdout/stderr as text
                 check=True,  # Raises an exception if the command fails
             )
-            print(f"Result from the awk command: {result}")
-            # print(result.stdout.strip())
+            # print(f"Result from the awk command: {result}")
             return result.stdout.strip()
         except subprocess.CalledProcessError:
             # this never runs because if not connected awk return an empty string i think
             return "Not connected to wifi"
 
-    def check_wifi(self):
+    def check_wifi(self) -> str:
         current_wifi = self.get_current_ssid()
 
         if current_wifi.strip() == self.wifi_name.strip():
